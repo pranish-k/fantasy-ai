@@ -7,3 +7,4 @@ __pycache__/
 
 # Personal reference screenshots, not project files
 *.png
+!docs/*.png
