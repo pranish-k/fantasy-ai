@@ -25,6 +25,8 @@ class Manager:
 
 def load_league(event: int | None = None, league_id: int = LEAGUE_ID) -> list[Manager]:
     """Every manager in the league, with their squad for the given event."""
+    if league_id is None:
+        raise RuntimeError("Create src/fpl/private_config.py with ENTRY_ID and LEAGUE_ID")
     boot = fpl_api.bootstrap()
     event = event or fpl_api.current_event(boot)
     standings = fpl_api.league_standings(league_id)

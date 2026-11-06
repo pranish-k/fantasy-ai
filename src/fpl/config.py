@@ -5,6 +5,12 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+try:
+    from .private_config import ENTRY_ID, LEAGUE_ID
+except ImportError:
+    ENTRY_ID = None
+    LEAGUE_ID = None
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
@@ -15,8 +21,7 @@ for _d in (DATA, RAW, CACHE):
     _d.mkdir(parents=True, exist_ok=True)
 
 # --- identity -------------------------------------------------------------
-ENTRY_ID = ENTRY_ID          # my team
-LEAGUE_ID = LEAGUE_ID         # "private mini-league" -- the $200 league
+# Keep account-specific identifiers in the ignored private_config module.
 SEASON = "2026-27"
 
 # Seasons available in the vaastav archive with per-gameweek granularity.

@@ -34,11 +34,11 @@ A report is diffable, reviewable after the fact, and cannot silently depend on h
 
 ---
 
-### D3. Beat three specific people, not ten million
+### D3. Optimise for a private mini-league, not global rank
 **Date:** 2026-08-29
 
-The target is the four-manager league, not global rank.
-The whole opposition is three known squads pulled from the API and simulated directly.
+The target is a locally configured private mini-league, not global rank.
+The opposition is pulled from the API at runtime and simulated directly.
 
 **Why:** these are different mathematics.
 Global rank rewards template safety; a four-person field is a head to head where the variance of the *score difference* is what matters, and that is computable exactly because we can see every rival's team.

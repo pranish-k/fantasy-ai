@@ -1,13 +1,11 @@
 # fpl-edge
 
-**FPL Edge** is a data-driven decision engine for Fantasy Premier League 2026/27, built to win a four-manager private league.
+**FPL Edge** is a data-driven decision engine for Fantasy Premier League 2026/27, built to optimise head-to-head decisions in a private mini-league.
 
 Recommends only.
 No FPL credentials are stored and nothing is ever posted to the account.
 
-![fpl report output: ranked transfer plans with P(win) and the recommended XI](docs/screenshot.png)
-
-*Real output of `fpl report` for GW10 (league standings and chip sections trimmed).*
+Reports are generated locally from private account data and are not committed.
 
 ## Quickstart
 
