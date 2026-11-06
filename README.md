@@ -7,6 +7,10 @@ No FPL credentials are stored and nothing is ever posted to the account.
 
 Reports are generated locally from private account data and are not committed.
 
+![fpl report output: ranked transfer plans with P(win) and the recommended XI](docs/demo-report.png)
+
+*Example `fpl report` output. The team, league and numbers are made up for this screenshot.*
+
 ## Quickstart
 
 ```bash
