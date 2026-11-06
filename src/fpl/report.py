@@ -22,6 +22,16 @@ CHIP_LABEL = {
 POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
 
 
+def rank_plans(p_win: dict[str, float], net_gain: dict[str, float]) -> list[str]:
+    """Plan labels, best first.
+
+    Ranked by P(win) at the precision the report shows (0.1%).
+    Smaller differences are simulation noise, so those ties go to the plan
+    with the larger projected net points gain.
+    """
+    return sorted(p_win, key=lambda k: (-round(p_win[k], 3), -net_gain[k]))
+
+
 def build(gw: int | None = None, n_gw: int = 6, n_sims: int = 6000,
           max_transfers: int = 3) -> str:
     boot = fpl_api.bootstrap()
@@ -92,9 +102,11 @@ def build(gw: int | None = None, n_gw: int = 6, n_sims: int = 6000,
     A("| Plan | Net pts (GW%d-%d) | P(win) rivals static | P(win) rivals respond |"
       % (gws[0], gws[-1]))
     A("|---|---|---|---|")
-    ordered = sorted(plans, key=lambda k: -res_resp[k].p_win)
+    gains = {k: compare(players, squad, sols[k], gws) for k in plans}
+    ordered = rank_plans({k: res_resp[k].p_win for k in plans},
+                         {k: gains[k]["net_gain"] for k in plans})
     for k in ordered:
-        r = compare(players, squad, sols[k], gws)
+        r = gains[k]
         A(f"| {k} | {r['net_gain']:+.1f} | {res_static[k].p_win:.1%} "
           f"± {res_static[k].se:.1%} | **{res_resp[k].p_win:.1%}** "
           f"± {res_resp[k].se:.1%} |")
